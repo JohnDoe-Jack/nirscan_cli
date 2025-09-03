@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="16.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{12345678-1234-1234-1234-123456789012}</ProjectGuid>
+    <RootNamespace>NIRScanCLI</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v142</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v142</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  
+  <PropertyGroup>
+    <IncludePath>c:\ti\DLPNIRscanNanoGUI_2.1.0\Sources;c:\ti\DLPNIRscanNanoGUI_2.1.0\Sources\hidapi-master\hidapi;c:\ti\DLPNIRscanNanoGUI_2.1.0\Sources\lmusb;c:\ti\DLPNIRscanNanoGUI_2.1.0\Sources\lmdfu;$(IncludePath)</IncludePath>
+    <LibraryPath>c:\ti\DLPNIRscanNanoGUI_2.1.0\Sources\lmusb;c:\ti\DLPNIRscanNanoGUI_2.1.0\Sources\hidapi-master\windows\release;$(LibraryPath)</LibraryPath>
+  </PropertyGroup>
+  
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>c:\ti\DLPNIRscanNanoGUI_2.1.0\Sources;c:\ti\DLPNIRscanNanoGUI_2.1.0\Sources\hidapi-master\hidapi;c:\ti\DLPNIRscanNanoGUI_2.1.0\Sources\lmusb;c:\ti\DLPNIRscanNanoGUI_2.1.0\Sources\lmdfu</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <AdditionalDependencies>lmusbdll64.lib;setupapi.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;comdlg32.lib;advapi32.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;odbc32.lib;odbccp32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>c:\ti\DLPNIRscanNanoGUI_2.1.0\Sources\lmusb;c:\ti\DLPNIRscanNanoGUI_2.1.0\Sources\hidapi-master\windows\release</AdditionalLibraryDirectories>
+    </Link>
+  </ItemDefinitionGroup>
+  
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>c:\ti\DLPNIRscanNanoGUI_2.1.0\Sources;c:\ti\DLPNIRscanNanoGUI_2.1.0\Sources\hidapi-master\hidapi;c:\ti\DLPNIRscanNanoGUI_2.1.0\Sources\lmusb;c:\ti\DLPNIRscanNanoGUI_2.1.0\Sources\lmdfu</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <AdditionalDependencies>lmusbdll64.lib;setupapi.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;comdlg32.lib;advapi32.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;odbc32.lib;odbccp32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>c:\ti\DLPNIRscanNanoGUI_2.1.0\Sources\lmusb;c:\ti\DLPNIRscanNanoGUI_2.1.0\Sources\hidapi-master\windows\release</AdditionalLibraryDirectories>
+    </Link>
+  </ItemDefinitionGroup>
+  
+  <ItemGroup>
+    <ClCompile Include="nirscan_cli.cpp" />
+    <ClCompile Include="c:\ti\DLPNIRscanNanoGUI_2.1.0\Sources\API.cpp" />
+    <ClCompile Include="c:\ti\DLPNIRscanNanoGUI_2.1.0\Sources\Serial.c" />
+    <ClCompile Include="c:\ti\DLPNIRscanNanoGUI_2.1.0\Sources\usb.cpp" />
+    <ClCompile Include="c:\ti\DLPNIRscanNanoGUI_2.1.0\Sources\hidapi-master\windows\hid.c" />
+  </ItemGroup>
+  
+  <ItemGroup>
+    <ClInclude Include="c:\ti\DLPNIRscanNanoGUI_2.1.0\Sources\Common.h" />
+    <ClInclude Include="c:\ti\DLPNIRscanNanoGUI_2.1.0\Sources\API.h" />
+    <ClInclude Include="c:\ti\DLPNIRscanNanoGUI_2.1.0\Sources\Serial.h" />
+    <ClInclude Include="c:\ti\DLPNIRscanNanoGUI_2.1.0\Sources\hidapi-master\hidapi\hidapi.h" />
+  </ItemGroup>
+  
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>
